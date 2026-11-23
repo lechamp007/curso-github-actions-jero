@@ -1,0 +1,24 @@
+name: triggers propios
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened]
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  identificar-trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Identificar trigger
+        if: ${{ github.event_name == 'push' }}
+        run: echo "El trigger que activó fue por push"
+      - name: Identificar trigger
+        if: ${{ github.event_name == 'pull_request' }}
+        run: echo "El trigger que activó fue por pull request"
+      - name: Identificar trigger
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo "El trigger que activó fue por workflow dispatch"
